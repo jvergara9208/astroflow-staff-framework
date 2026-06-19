@@ -1,8 +1,13 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 
-// Cargar el archivo .env desde la raíz del proyecto
+// 🚀 Solución para ES Modules: Reemplazo nativo de __dirname
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Cargar el archivo .env desde la raíz de forma segura
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 export default defineConfig({
@@ -13,7 +18,7 @@ export default defineConfig({
   workers: process.env.CI ? 4 : undefined,
   reporter: [['html'], ['list']],
   use: {
-    // Si process.env.BASE_URL no viene definida, usa el fallback local por seguridad
+    // if the process.env.BASE_URL is not set, default to the Astroflow staging environment
     baseURL: process.env.BASE_URL || 'https://astroflow.wingflows.com',
     trace: 'on-first-retry', 
     screenshot: 'only-on-failure',
